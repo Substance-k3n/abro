@@ -29,13 +29,6 @@ export function formatDay(date: string): string {
   });
 }
 
-/** Today as YYYY-MM-DD in the viewer's own time zone. */
-export function todayISO(): string {
-  const now = new Date();
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
-
 /** How many rounds are already over (due before `today`) for an ekub
  * starting on `start` -- the same counting as the API's CurrentRound.
  * Dates are YYYY-MM-DD; months step like Go's AddDate (31 Jan + 1 month

@@ -25,6 +25,8 @@
 
 import { type ReactNode, createContext, useContext, useState } from 'react';
 
+import { todayISO } from './dates';
+
 export type SplitMethod = 'equal' | 'exact' | 'percentage' | 'shares';
 
 /** Sentinel participant/payer id representing the current user. Every
@@ -65,13 +67,11 @@ export interface ExpenseDraft {
   idempotencyKey: string;
 }
 
-const todayIso = (): string => new Date().toISOString().slice(0, 10);
-
 export const emptyDraft = (): ExpenseDraft => ({
   name: '',
   amountInput: '',
   category: 'Food',
-  date: todayIso(),
+  date: todayISO(),
   groupId: null,
   payerId: ME,
   participantIds: [ME],
