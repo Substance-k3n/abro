@@ -23,6 +23,7 @@ import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { AddToTurn, EkubTurns, type TurnShare, amountInput } from '~/components/EkubTurns';
 import { ErrorState, LoadingState } from '~/components/LoadStates';
 import { ApiError } from '~/lib/api-client';
+import { todayISO } from '~/lib/dates';
 import {
   cadenceLabel,
   ekubMoney,
@@ -34,7 +35,6 @@ import {
   pastPayments,
   paymentKey,
   roundsOver,
-  todayISO,
   turns as turnsOf,
 } from '~/lib/ekub-view';
 import {
